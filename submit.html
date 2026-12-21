@@ -61,19 +61,39 @@
     <p>X榜单 · 用户自愿提交 · 数据仅供参考</p>
   </footer>
 
-  <script>
-    document.getElementById('submitForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const username = document.getElementById('username').value.trim();
-      if (!/^[A-Za-z0-9_]{1,15}$/.test(username)) {
-        alert('用户名格式不正确（1-15位字母数字下划线）');
-        return;
-      }
-      // 静态版：模拟提交成功
-      document.getElementById('submitForm').style.display = 'none';
-      document.getElementById('successMsg').style.display = 'block';
-      // 实际使用时可改为 Formspree / 邮箱等
-    });
-  </script>
+<script>
+  document.getElementById('submitForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('username').value.trim();
+    if (!/^[A-Za-z0-9_]{1,15}$/.test(username)) {
+      alert('用户名格式不正确（1-15位字母数字下划线）');
+      return;
+    }
+
+    const newItem = {
+      username: username,
+      name: document.getElementById('name').value.trim(),
+      avatar: document.getElementById('avatar').value.trim(),
+      bio: document.getElementById('bio').value.trim(),
+      category: document.getElementById('category').value,
+      time: new Date().toLocaleString('zh-CN')
+    };
+
+    // 存到本地待审核列表
+    try {
+      const key = 'xgezi_pending_submissions';
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+      list.unshift(newItem); // 新的放最前面
+      localStorage.setItem(key, JSON.stringify(list));
+    } catch (err) {
+      console.error(err);
+    }
+
+    // 显示成功
+    document.getElementById('submitForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  });
+</script>
 </body>
 </html>
