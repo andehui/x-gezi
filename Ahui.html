@@ -6,111 +6,266 @@
   <title>审核后台 · X榜单</title>
   <link rel="stylesheet" href="styles.css">
   <style>
+    :root {
+      --card: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e8e8e8;
+      --muted: #888;
+      --blue: #1d9bf0;
+      --red: #ff6b6b;
+      --green: #00ba7c;
+    }
+
+    body {
+      background: #0f0f0f;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      margin: 0;
+      min-height: 100vh;
+    }
+
     .login-box {
-      max-width: 360px;
-      margin: 80px auto;
-      padding: 2rem;
+      max-width: 380px;
+      margin: 100px auto;
+      padding: 2.2rem;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       text-align: center;
     }
+
+    .login-box h2 {
+      margin: 0 0 0.5rem;
+    }
+
     .login-box input {
       width: 100%;
-      margin: 1rem 0;
-      padding: 0.8rem;
-      border-radius: 8px;
+      margin: 1.2rem 0;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: #111;
       color: #fff;
       font-size: 1rem;
+      outline: none;
     }
-    .admin-container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+
+    .login-box input:focus {
+      border-color: var(--blue);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--blue);
+      color: white;
+      border: none;
+      padding: 0.85rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15,15,15,0.9);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .admin-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
     .pending-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.2rem;
-      margin-bottom: 1rem;
+      border-radius: 14px;
+      padding: 1.3rem;
+      margin-bottom: 1.2rem;
     }
-    .pending-card .actions {
-      margin-top: 1rem;
+
+    .pending-card .top {
       display: flex;
-      gap: 0.8rem;
+      gap: 1rem;
+      align-items: flex-start;
     }
+
+    .pending-card img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #333;
+      flex-shrink: 0;
+    }
+
+    .pending-card .info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pending-card .name {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .pending-card .username {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .pending-card .meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    .pending-card .bio {
+      margin-top: 0.7rem;
+      line-height: 1.5;
+      color: #ccc;
+    }
+
+    .actions {
+      margin-top: 1.1rem;
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
     .btn-approve {
-      background: #1d9bf0;
+      background: var(--green);
       color: white;
       border: none;
-      padding: 0.5rem 1.2rem;
+      padding: 0.5rem 1.1rem;
       border-radius: 8px;
       cursor: pointer;
+      font-weight: 500;
     }
+
     .btn-delete {
-      background: #ff6b6b;
-      color: white;
-      border: none;
-      padding: 0.5rem 1.2rem;
+      background: transparent;
+      color: var(--red);
+      border: 1px solid var(--red);
+      padding: 0.5rem 1.1rem;
       border-radius: 8px;
       cursor: pointer;
     }
+
     .json-box {
+      margin-top: 1rem;
       background: #111;
       border: 1px solid #333;
+      border-radius: 10px;
       padding: 1rem;
-      border-radius: 8px;
       font-family: monospace;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       white-space: pre-wrap;
-      margin-top: 1rem;
       display: none;
+      position: relative;
     }
+
     .copy-btn {
-      margin-top: 0.5rem;
+      margin-top: 0.8rem;
       background: #333;
       color: #fff;
       border: none;
-      padding: 0.4rem 1rem;
+      padding: 0.45rem 1rem;
       border-radius: 6px;
       cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .copy-btn.copied {
+      background: var(--green);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 3rem 1rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab {
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--blue);
+      color: white;
+      border-color: var(--blue);
     }
   </style>
 </head>
 <body>
-  <!-- 登录界面 -->
+
+  <!-- 登录页 -->
   <div id="loginPage" class="login-box">
     <h2>审核后台</h2>
-    <p style="color:#888; margin-bottom:1rem;">请输入密码</p>
-    <input type="password" id="passwordInput" placeholder="请输入密码" autofocus>
-    <button class="btn" onclick="checkPassword()" style="width:100%;">进入</button>
-    <p id="loginError" style="color:#ff6b6b; margin-top:0.8rem; display:none;">密码错误</p>
+    <p style="color:#888; margin:0;">请输入密码进入</p>
+    <input type="password" id="passwordInput" placeholder="密码" autofocus>
+    <button class="btn-primary" onclick="checkPassword()">进入后台</button>
+    <p id="loginError" style="color:var(--red); margin-top:0.8rem; display:none;">密码错误，请重试</p>
   </div>
 
-  <!-- 审核界面 -->
+  <!-- 审核页 -->
   <div id="adminPage" style="display:none;">
-    <header>
-      <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
-        <a href="index.html" class="brand">📊 X榜单</a>
-        <button onclick="logout()" style="background:none; border:1px solid #555; color:#aaa; padding:0.4rem 1rem; border-radius:6px; cursor:pointer;">退出登录</button>
-      </div>
-    </header>
+    <div class="admin-header">
+      <div style="font-weight:600;">📊 审核后台</div>
+      <button onclick="logout()" style="background:none; border:1px solid #444; color:#aaa; padding:0.4rem 1rem; border-radius:8px; cursor:pointer;">退出</button>
+    </div>
 
     <div class="admin-container">
-      <h1>待审核资料</h1>
-      <p style="color:#888; margin-bottom:1.5rem;">用户提交后会出现在这里。审核通过后复制 JSON 粘贴到 users.json 即可上线。</p>
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('pending')">待审核</button>
+        <button class="tab" onclick="switchTab('approved')">已通过记录</button>
+      </div>
 
-      <div id="pendingList"></div>
-      <p id="emptyTip" style="color:#888; text-align:center; display:none;">当前没有待审核的资料</p>
+      <div id="pendingSection">
+        <div id="pendingList"></div>
+        <div id="emptyPending" class="empty" style="display:none;">当前没有待审核的资料</div>
+      </div>
+
+      <div id="approvedSection" style="display:none;">
+        <div id="approvedList"></div>
+        <div id="emptyApproved" class="empty" style="display:none;">还没有已通过的记录</div>
+      </div>
     </div>
   </div>
 
   <script>
     const PASSWORD = '123456789';
-    const STORAGE_KEY = 'xgezi_pending_submissions';
+    const PENDING_KEY = 'xgezi_pending_submissions';
+    const APPROVED_KEY = 'xgezi_approved_history';
 
+    // 登录相关
     function checkPassword() {
-      const input = document.getElementById('passwordInput').value;
-      if (input === PASSWORD) {
+      const val = document.getElementById('passwordInput').value;
+      if (val === PASSWORD) {
         sessionStorage.setItem('xgezi_admin_logged', '1');
         showAdmin();
       } else {
@@ -127,65 +282,78 @@
       document.getElementById('loginPage').style.display = 'none';
       document.getElementById('adminPage').style.display = 'block';
       renderPending();
+      renderApproved();
     }
 
-    // 检查是否已登录
     if (sessionStorage.getItem('xgezi_admin_logged') === '1') {
       showAdmin();
     }
 
-    // 回车提交密码
     document.getElementById('passwordInput')?.addEventListener('keypress', e => {
       if (e.key === 'Enter') checkPassword();
     });
 
+    // 数据操作
     function getPending() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      } catch (e) {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(PENDING_KEY) || '[]'); }
+      catch { return []; }
     }
 
     function savePending(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      localStorage.setItem(PENDING_KEY, JSON.stringify(list));
     }
 
+    function getApproved() {
+      try { return JSON.parse(localStorage.getItem(APPROVED_KEY) || '[]'); }
+      catch { return []; }
+    }
+
+    function saveApproved(list) {
+      localStorage.setItem(APPROVED_KEY, JSON.stringify(list));
+    }
+
+    // 渲染待审核
     function renderPending() {
       const list = getPending();
       const container = document.getElementById('pendingList');
-      const emptyTip = document.getElementById('emptyTip');
+      const empty = document.getElementById('emptyPending');
 
       if (!list.length) {
         container.innerHTML = '';
-        emptyTip.style.display = 'block';
+        empty.style.display = 'block';
         return;
       }
-      emptyTip.style.display = 'none';
+      empty.style.display = 'none';
 
-      container.innerHTML = list.map((item, index) => `
-        <div class="pending-card" data-index="${index}">
-          <div><strong>${escapeHtml(item.name)}</strong> @${escapeHtml(item.username)}</div>
-          <div style="color:#888; margin:0.3rem 0;">分类：${escapeHtml(item.category)} · 提交时间：${item.time || '-'}</div>
-          <div style="margin:0.5rem 0;">${escapeHtml(item.bio || '无简介')}</div>
-          ${item.avatar ? `<div>头像：<a href="${escapeHtml(item.avatar)}" target="_blank" style="color:#1d9bf0;">查看</a></div>` : ''}
-          
-          <div class="actions">
-            <button class="btn-approve" onclick="approve(${index})">审核通过</button>
-            <button class="btn-delete" onclick="removeItem(${index})">删除</button>
+      container.innerHTML = list.map((item, i) => {
+        const avatar = item.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(item.name)}&background=1d9bf0&color=fff&size=128`;
+        return `
+          <div class="pending-card">
+            <div class="top">
+              <img src="${avatar}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(item.name)}&background=333&color=fff&size=128'">
+              <div class="info">
+                <div class="name">${escapeHtml(item.name)}</div>
+                <div class="username">@${escapeHtml(item.username)}</div>
+                <div class="meta">${escapeHtml(item.category)} · ${item.time || '-'}</div>
+                ${item.bio ? `<div class="bio">${escapeHtml(item.bio)}</div>` : ''}
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn-approve" onclick="approve(${i})">审核通过</button>
+              <button class="btn-delete" onclick="removePending(${i})">删除</button>
+            </div>
+            <div class="json-box" id="json-${i}"></div>
           </div>
-          
-          <div class="json-box" id="json-${index}"></div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
+    // 审核通过
     function approve(index) {
       const list = getPending();
       const item = list[index];
       if (!item) return;
 
-      // 生成可直接复制的 JSON
       const json = {
         id: item.username.toLowerCase(),
         username: item.username,
@@ -199,23 +367,80 @@
       const jsonStr = JSON.stringify(json, null, 2);
       const box = document.getElementById(`json-${index}`);
       box.style.display = 'block';
-      box.innerHTML = `请复制下面这段，粘贴到 users.json 的 "users" 数组里：\n\n${jsonStr}\n\n<button class="copy-btn" onclick="copyJson(${index})">一键复制</button>`;
-      box.dataset.json = jsonStr;
+      box.innerHTML = `请复制下面代码，粘贴到 users.json 的 users 数组中：\n\n${jsonStr}`;
+      
+      // 添加复制按钮
+      const btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.textContent = '一键复制';
+      btn.onclick = () => {
+        navigator.clipboard.writeText(jsonStr).then(() => {
+          btn.textContent = '已复制 ✓';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = '一键复制';
+            btn.classList.remove('copied');
+          }, 2000);
+        });
+      };
+      box.appendChild(btn);
+
+      // 同时记录到已通过历史
+      const approved = getApproved();
+      approved.unshift({...item, approvedAt: new Date().toLocaleString('zh-CN')});
+      saveApproved(approved);
+
+      // 从待审核移除
+      list.splice(index, 1);
+      savePending(list);
+      
+      // 延迟重新渲染，让用户先复制
+      setTimeout(() => {
+        renderPending();
+        renderApproved();
+      }, 300);
     }
 
-    function copyJson(index) {
-      const box = document.getElementById(`json-${index}`);
-      navigator.clipboard.writeText(box.dataset.json).then(() => {
-        alert('已复制！请去 GitHub 编辑 users.json 粘贴进去');
-      });
-    }
-
-    function removeItem(index) {
-      if (!confirm('确定要删除这条待审核资料吗？')) return;
+    function removePending(index) {
+      if (!confirm('确定删除这条待审核资料吗？')) return;
       const list = getPending();
       list.splice(index, 1);
       savePending(list);
       renderPending();
+    }
+
+    // 已通过记录
+    function renderApproved() {
+      const list = getApproved();
+      const container = document.getElementById('approvedList');
+      const empty = document.getElementById('emptyApproved');
+
+      if (!list.length) {
+        container.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      container.innerHTML = list.map(item => `
+        <div class="pending-card" style="opacity:0.85;">
+          <div class="top">
+            <div class="info">
+              <div class="name">${escapeHtml(item.name)} <span style="color:var(--green); font-size:0.85rem;">✓ 已通过</span></div>
+              <div class="username">@${escapeHtml(item.username)}</div>
+              <div class="meta">${escapeHtml(item.category)} · 通过时间：${item.approvedAt || '-'}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      document.getElementById('pendingSection').style.display = tab === 'pending' ? 'block' : 'none';
+      document.getElementById('approvedSection').style.display = tab === 'approved' ? 'block' : 'none';
     }
 
     function escapeHtml(str) {
