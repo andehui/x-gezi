@@ -1,0 +1,31 @@
+{
+  "users": [
+    {
+      "id": "andehuiz",
+      "username": "AndehuiZ",
+      "name": "华山老登",
+      "avatar": "",
+      "bio": "娱乐圈吃瓜，一手资讯，理性讨论",
+      "category": "娱乐",
+      "views": 1280
+    },
+    {
+      "id": "luziyex",
+      "username": "luziyex",
+      "name": "路子野",
+      "avatar": "",
+      "bio": "分享最新娱乐动态",
+      "category": "娱乐",
+      "views": 856
+    },
+    {
+      "id": "btc1860",
+      "username": "btc1860",
+      "name": "周树人",
+      "avatar": "",
+      "bio": "科技与生活观察",
+      "category": "科技",
+      "views": 642
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X榜单 · 中文创作者集合</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="brand">📊 X榜单</a>
+      <nav>
+        <a href="index.html" class="active">榜单</a>
+        <a href="submit.html">提交账号</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>中文 X 创作者榜单</h1>
+    <p class="subtitle">用户自愿提交，按个人页浏览量排序 · 点击进入详情</p>
+
+    <div class="filters" id="filters">
+      <button class="active" data-cat="">全部</button>
+      <button data-cat="娱乐">娱乐</button>
+      <button data-cat="科技">科技</button>
+      <button data-cat="财经">财经</button>
+      <button data-cat="生活">生活</button>
+      <button data-cat="游戏">游戏</button>
+      <button data-cat="体育">体育</button>
+      <button data-cat="其他">其他</button>
+    </div>
+
+    <div class="user-grid" id="userGrid"></div>
+  </main>
+
+  <footer>
+    <p>X榜单 · 用户自愿提交 · 数据仅供参考</p>
+    <p style="margin-top:0.4rem;">本站与 X 官方无关</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

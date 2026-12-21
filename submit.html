@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>提交账号 · X榜单</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="brand">📊 X榜单</a>
+      <nav>
+        <a href="index.html">榜单</a>
+        <a href="submit.html" class="active">提交账号</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>提交你的 X 账号</h1>
+    <p class="subtitle">匿名提交，无需注册。审核通过后将出现在榜单中。</p>
+
+    <form class="form" id="submitForm">
+      <label>X 用户名（不含 @）*</label>
+      <input type="text" id="username" placeholder="例如：AndehuiZ" required pattern="[A-Za-z0-9_]{1,15}">
+
+      <label>显示名称 *</label>
+      <input type="text" id="name" placeholder="你的昵称" required>
+
+      <label>头像链接（可选）</label>
+      <input type="url" id="avatar" placeholder="https://...">
+
+      <label>一句话简介（可选）</label>
+      <textarea id="bio" placeholder="简单介绍一下自己..."></textarea>
+
+      <label>分类 *</label>
+      <select id="category" required>
+        <option value="">请选择</option>
+        <option value="娱乐">娱乐</option>
+        <option value="科技">科技</option>
+        <option value="财经">财经</option>
+        <option value="生活">生活</option>
+        <option value="游戏">游戏</option>
+        <option value="体育">体育</option>
+        <option value="其他">其他</option>
+      </select>
+
+      <button type="submit" class="btn">提交审核</button>
+    </form>
+
+    <div id="successMsg" class="success" style="display:none;">
+      <p>提交成功！</p>
+      <p style="margin-top:0.5rem; color:#888;">我们会尽快审核，通过后将出现在榜单中。</p>
+      <p style="margin-top:1rem;"><a href="index.html">返回榜单</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <p>X榜单 · 用户自愿提交 · 数据仅供参考</p>
+  </footer>
+
+  <script>
+    document.getElementById('submitForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      if (!/^[A-Za-z0-9_]{1,15}$/.test(username)) {
+        alert('用户名格式不正确（1-15位字母数字下划线）');
+        return;
+      }
+      // 静态版：模拟提交成功
+      document.getElementById('submitForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+      // 实际使用时可改为 Formspree / 邮箱等
+    });
+  </script>
+</body>
+</html>
