@@ -106,13 +106,17 @@ function renderDetail(entry) {
   const prevEl = document.getElementById('prevPost');
   const nextEl = document.getElementById('nextPost');
 
-  // 去掉文章标题，只显示人物名
-  titleEl.textContent = entry.person || '详情';
+  // 去掉顶部标题
+  titleEl.textContent = '';
+  titleEl.style.display = 'none';
   document.title = (entry.person || '详情') + ' · 娱乐圈吃🍉🍉';
 
   const updatedText = getUpdatedText(entry);
   const updatedHtml = updatedText ? `<span>·</span><span>${updatedText}</span>` : '';
   const categoryHtml = entry.category ? `<span>·</span><span>${escapeHtml(entry.category)}</span>` : '';
+
+  const publishTime = entry.date || entry.updated || entry.update || '';
+  const publishHtml = publishTime ? `<div class="detail-publish" style="margin-top:12px; font-size:0.85rem; color:#888;">发布时间：${escapeHtml(publishTime)}</div>` : '';
 
   container.innerHTML = `
     <div class="detail-meta">
@@ -127,6 +131,7 @@ function renderDetail(entry) {
     <div class="detail-tags">
       ${(entry.tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
     </div>
+    ${publishHtml}
   `;
 
   // 绑定翻译
