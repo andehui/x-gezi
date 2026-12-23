@@ -9,7 +9,6 @@
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1805477885216561"
      crossorigin="anonymous"></script>
-  
 </head>
 <body>
   <div class="x-layout">
@@ -57,6 +56,16 @@
           <div class="no-results">正在抽取文章...</div>
         </article>
 
+        <!-- 文章内广告（标题下面） -->
+        <div id="adContainer" style="margin: 1rem 0 1.5rem; text-align: center;">
+          <ins class="adsbygoogle"
+               style="display:block; text-align:center;"
+               data-ad-layout="in-article"
+               data-ad-format="fluid"
+               data-ad-client="ca-pub-1805477885216561"
+               data-ad-slot="8781388318"></ins>
+        </div>
+
         <div class="bottom-nav">
           <button id="anotherBtn" class="back-btn" style="border:none; cursor:pointer;">再抽一篇</button>
         </div>
@@ -73,9 +82,20 @@
       </footer>
     </div>
 
-    <!-- 右侧友情链接（和首页保持一致即可） -->
+    <!-- 右侧栏广告 -->
     <aside class="right-rail">
-      <!-- 复制首页的右侧栏内容即可 -->
+      <div class="x-sidebar-header">
+        <span class="x-logo">𝕏</span>
+        <span>推荐</span>
+      </div>
+      <div style="margin-top: 1rem; text-align: center;">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-1805477885216561"
+             data-ad-slot="8781388318"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      </div>
     </aside>
   </div>
 
@@ -108,6 +128,14 @@
         </div>
         <div class="content" style="white-space:pre-wrap; line-height:1.8;">${escapeHtml(item.content)}</div>
       `;
+
+      // 重新触发广告
+      setTimeout(() => {
+        try {
+          (adsbygoogle = window.adsbygoogle || []).push({});
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        } catch (e) {}
+      }, 300);
     }
 
     function escapeHtml(str) {
@@ -123,18 +151,5 @@
 
     loadArticles();
   </script>
-
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1805477885216561"
-     crossorigin="anonymous"></script>
-<ins class="adsbygoogle"
-     style="display:block; text-align:center;"
-     data-ad-layout="in-article"
-     data-ad-format="fluid"
-     data-ad-client="ca-pub-1805477885216561"
-     data-ad-slot="8781388318"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-  
 </body>
 </html>
