@@ -108,57 +108,52 @@
     </aside>
   </div>
 
-  <script>
-    let articles = [];
+<script>
+  let articles = [];
 
-    async function loadArticles() {
-      try {
-        const res = await fetch('articles.json');
-        articles = await res.json();
-        showRandomArticle();
-      } catch (e) {
-        document.getElementById('articleContent').innerHTML = '<div class="no-results">加载失败，请检查 articles.json</div>';
-      }
+  async function loadArticles() {
+    try {
+      const res = await fetch('articles.json');
+      articles = await res.json();
+      showRandomArticle();
+    } catch (e) {
+      document.getElementById('articleContent').innerHTML = '<div class="no-results">加载失败，请检查 articles.json</div>';
     }
+  }
 
-    function showRandomArticle() {
-      if (!articles.length) {
-        document.getElementById('articleContent').innerHTML = '<div class="no-results">暂无文章，请先往 articles.json 添加内容</div>';
-        return;
-      }
-      const item = articles[Math.floor(Math.random() * articles.length)];
-      document.getElementById('pageTitle').textContent = item.title;
-      document.title = item.title + ' · 随机文章';
-
-      document.getElementById('articleContent').innerHTML = `
-        <h2 style="margin-bottom:0.8rem; font-size:1.4rem;">${escapeHtml(item.title)}</h2>
-        <div class="meta" style="margin-bottom:1rem;">
-          <span class="tag">关键词：${escapeHtml(item.keywords || '无')}</span>
-        </div>
-        <div class="content" style="white-space:pre-wrap; line-height:1.8;">${escapeHtml(item.content)}</div>
-      `;
-
-      // 重新触发广告
-      setTimeout(() => {
-        try {
-          (adsbygoogle = window.adsbygoogle || []).push({});
-          (adsbygoogle = window.adsbygoogle || []).push({});
-        } catch (e) {}
-      }, 300);
+  function showRandomArticle() {
+    if (!articles.length) {
+      document.getElementById('articleContent').innerHTML = '<div class="no-results">暂无文章，请先往 articles.json 添加内容</div>';
+      return;
     }
+    const item = articles[Math.floor(Math.random() * articles.length)];
+    document.getElementById('pageTitle').textContent = item.title;
+    document.title = item.title + ' · 随机文章';
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
+    document.getElementById('articleContent').innerHTML = `
+      <h2 style="margin-bottom:0.8rem; font-size:1.4rem;">${escapeHtml(item.title)}</h2>
+      <div class="meta" style="margin-bottom:1rem;">
+        <span class="tag">关键词：${escapeHtml(item.keywords || '无')}</span>
+      </div>
+      <div class="content" style="white-space:pre-wrap; line-height:1.8;">${escapeHtml(item.content)}</div>
+    `;
 
-    document.getElementById('refreshBtn').onclick = showRandomArticle;
-    document.getElementById('anotherBtn').onclick = showRandomArticle;
+    // 点击后回到顶部（平滑滚动）
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
-    loadArticles();
-  </script>
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  document.getElementById('refreshBtn').onclick = showRandomArticle;
+  document.getElementById('anotherBtn').onclick = showRandomArticle;
+
+  loadArticles();
+</script>
 </body>
 </html>
