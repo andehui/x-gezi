@@ -43,19 +43,48 @@ function getUserTargetLang() {
   return 'en';
 }
 
+// 分段翻译，避免超长
+async function translateLongText(text, targetLang = 'en') {
+  if (!text || text.trim().length === 0) return '';
+  const cacheKey = `${targetLang}::${text.slice(0, 200)}`;
+  if (translationCache.has(cacheKey)) return translationCache.get(cacheKey);
+
+  const chunks = [];
+  const maxLen = 450; // 安全长度
+  for (let i = 0; i < text.length; i += maxLen) {
+    chunks.push(text.slice(i, i + maxLen));
+  }
+
+  const results = [];
+  for (const chunk of chunks) {
+    const translated = await translateText(chunk, targetLang);
+    if (!translated) return null;
+    results.push(translated);
+  }
+
+  const full = results.join('');
+  translationCache.set(cacheKey, full);
+  return full;
+}
+
 async function translateText(text, targetLang = 'en') {
   if (!text || text.trim().length === 0) return '';
   const cacheKey = `${targetLang}::${text.slice(0, 300)}`;
   if (translationCache.has(cacheKey)) return translationCache.get(cacheKey);
+
   try {
     const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-CN&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
     const res = await fetch(url);
     const data = await res.json();
     if (Array.isArray(data) && Array.isArray(data[0])) {
       const translated = data[0].map(item => item[0]).join('');
-      if (translated) { translationCache.set(cacheKey, translated); return translated; }
+      if (translated) {
+        translationCache.set(cacheKey, translated);
+        return translated;
+      }
     }
   } catch (e) {}
+
   try {
     const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 500))}&langpair=zh-CN|${targetLang}`;
     const mmRes = await fetch(mmUrl);
@@ -66,12 +95,12 @@ async function translateText(text, targetLang = 'en') {
       return result;
     }
   } catch (e) {}
+
   return null;
 }
 
 async function handleTranslateClick(e) {
   const btn = e.currentTarget;
-  const text = btn.dataset.text || '';
   const box = btn.nextElementSibling;
   if (!box) return;
 
@@ -81,15 +110,27 @@ async function handleTranslateClick(e) {
     return;
   }
 
+  const fullText = btn.dataset.text || '';
+  if (!fullText.trim()) return;
+
   btn.classList.add('loading');
   btn.textContent = '翻译中...';
-  const translated = await translateText(text, getUserTargetLang());
+
+  const translated = await translateLongText(fullText, getUserTargetLang());
   btn.classList.remove('loading');
+
   if (translated) {
-    box.innerHTML = `<div class="trans-label"><span>Translated</span><span class="show-original">显示原文</span></div><div>${escapeHtml(translated)}</div>`;
+    box.innerHTML = `
+      <div class="trans-label">
+        <span>Translated</span>
+        <span class="show-original">显示原文</span>
+      </div>
+      <div style="white-space:pre-wrap;line-height:1.7;">${escapeHtml(translated)}</div>
+    `;
     box.style.display = 'block';
     box.dataset.translated = '1';
     btn.textContent = '🌐 收起翻译';
+
     box.querySelector('.show-original')?.addEventListener('click', () => {
       box.style.display = 'none';
       btn.textContent = '🌐 翻译';
@@ -113,6 +154,13 @@ function renderDetail(entry) {
   const updatedHtml = updatedText ? `<span>·</span><span>${updatedText}</span>` : '';
   const categoryHtml = entry.category ? `<span>·</span><span>${escapeHtml(entry.category)}</span>` : '';
 
+  // 把标题 + 摘要 + 正文全部拼起来翻译
+  const fullTextToTranslate = [
+    entry.title || '',
+    entry.summary || '',
+    entry.content || ''
+  ].filter(Boolean).join('\n\n');
+
   container.innerHTML = `
     <div class="detail-meta">
       <span>${escapeHtml(entry.person || '')}</span>
@@ -120,7 +168,7 @@ function renderDetail(entry) {
       ${updatedHtml}
     </div>
     <div class="detail-summary">${escapeHtml(entry.summary || '')}</div>
-    <button class="translate-btn" data-text="${escapeHtml(entry.summary || '')}">🌐 翻译</button>
+    <button class="translate-btn" data-text="${escapeHtml(fullTextToTranslate)}">🌐 翻译</button>
     <div class="translation-box" style="display:none;"></div>
     <div class="detail-content">${escapeHtml(entry.content || '').replace(/\n/g, '<br>')}</div>
     <div class="detail-tags">
@@ -128,7 +176,6 @@ function renderDetail(entry) {
     </div>
   `;
 
-  // 绑定翻译
   const translateBtn = container.querySelector('.translate-btn');
   if (translateBtn) {
     translateBtn.addEventListener('click', handleTranslateClick);
@@ -148,7 +195,6 @@ function renderDetail(entry) {
   setNavLink(prevEl, prevEntry);
   setNavLink(nextEl, nextEntry);
 
-  // 分享按钮
   const shareBtn = document.getElementById('shareBtn');
   if (shareBtn && !shareBtn.dataset.bound) {
     shareBtn.dataset.bound = '1';
