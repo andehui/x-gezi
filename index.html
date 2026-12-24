@@ -8,6 +8,38 @@
   <meta name="description" content="实时更新内娱八卦、明星恋情、综艺动态、剧集排播、饭圈消息。涵盖杨幂、迪丽热巴、赵丽颖、肖战、王一博、白鹿、周深、关晓彤、杨紫等热门艺人最新资讯，理性吃瓜。">
   <meta name="keywords" content="内娱,娱乐圈,八卦,明星,杨幂,迪丽热巴,赵丽颖,肖战,王一博,易烊千玺,白鹿,周深,关晓彤,杨紫,李现,陈伟霆,Angelababy,黄晓明,张艺兴,王俊凯,王源,TFBOYS,综艺,剧集,恋情,饭圈,热搜,吃瓜,张凌赫,田曦薇,赵露思,王楚然">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* 手机端左上角归档按钮，电脑端隐藏（与右侧西瓜按钮一致） */
+    #archiveBtn {
+      position: absolute !important;
+      top: 1.2rem;
+      left: 1rem;
+      z-index: 1000;
+      background: rgba(15, 15, 15, 0.85);
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      color: inherit;
+    }
+    @media (min-width: 1100px) {
+      #archiveBtn {
+        display: none !important;
+      }
+    }
+    @media (min-width: 960px) {
+      #archiveBtn {
+        left: max(1rem, calc((100% - 900px) / 2 + 1rem));
+        top: 2.4rem;
+      }
+    }
+  </style>
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1805477885216561"
        crossorigin="anonymous"></script>
@@ -49,6 +81,8 @@
         <div class="search-bar">
           <input type="text" id="searchInput" placeholder="炎搜一下，发现大🍉...">
         </div>
+        <!-- 手机端左上角归档按钮（与右侧西瓜按钮对应） -->
+        <a id="archiveBtn" href="https://a169.org" target="_blank" rel="noopener noreferrer" title="归档">📁</a>
         <button id="refreshBtn" type="button" title="换一批">🍉</button>
       </header>
 
@@ -90,7 +124,7 @@
     <!-- 右侧栏（统一一个） -->
     <aside class="right-rail">
       <!-- 炎搜Top -->
-      <div style="margin-top: 20px; padding: 12px; background: #1a1a1a; border-radius: 12px;">
+      <div style="padding: 12px; background: #1a1a1a; border-radius: 12px;">
         <div style="font-size: 15px; font-weight: 600; margin-bottom: 10px; color: #fff;">炎搜Top🔥</div>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <a href="index.html?q=张凌赫" class="hot-search-item" style="color: #1d9bf0; text-decoration: none; font-size: 14px;">1. 张凌赫</a>
@@ -107,7 +141,7 @@
       </div>
 
       <!-- 抓马Top -->
-      <div style="margin-top: 20px; padding: 12px; background: #1a1a1a; border-radius: 12px;">
+      <div style="padding: 12px; background: #1a1a1a; border-radius: 12px;">
         <div style="font-size: 15px; font-weight: 600; margin-bottom: 10px; color: #fff;">抓马Top🔥</div>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <a href="https://x.a169.org/detail.html?id=39" class="hot-search-item" style="color: #1d9bf0; text-decoration: none; font-size: 14px;">1，荣梓杉嫖娼约炮上瘾</a>
